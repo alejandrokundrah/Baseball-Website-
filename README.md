@@ -8,12 +8,13 @@ Baseball academy site built with TypeScript, React, TanStack Start and Tailwind.
     bun run start    # serve the build
 
 ## Photos
-Replace the placeholders in `public/images/`, keeping the same file names:
-hero, about-player, rookie, squad, mvp, derby, match, community, join, runner,
-gear, avatar-1, avatar-2, avatar-3 (all `.jpg`).
+
+Photos are Pexels links listed in `src/lib/photos.ts`. To use your own, put the file in
+`public/images/` and change the link there to `/images/your-file.jpg`.
 
 For a hero video, add `public/videos/opening.mp4` and set `HERO_VIDEO` in
 `src/routes/index.tsx`.
 
 ## Before launch
+
 Testimonials, event dates, the "100+ locations" figure and the contact details are samples.
