@@ -229,7 +229,7 @@ img {
   display: flex;
   margin-bottom: 19px;
 }
-.avatar-stack span {
+.avatar-stack > span {
   width: 37px;
   height: 37px;
   border-radius: 50%;
@@ -242,16 +242,19 @@ img {
   color: var(--foreground);
   font-weight: 700;
 }
-.avatar-stack span:first-child {
+.avatar-stack > span:first-child {
   margin-left: 0;
   background: oklch(0.8 0.04 220);
 }
-.avatar-stack span:nth-child(2) {
+.avatar-stack > span:nth-child(2) {
   background: oklch(0.83 0.06 55);
 }
 .avatar-stack .avatar-count {
   background: var(--background);
   font-size: 9px;
+}
+.avatar-stack .hero-avatar img {
+  object-fit: cover;
 }
 .hero-community p {
   font-size: 12px;
@@ -737,6 +740,9 @@ img {
   border-radius: 50%;
   font-size: 12px;
   background: oklch(0.8 0.055 55);
+}
+.quote-avatar img {
+  object-fit: cover;
 }
 .avatar-1 {
   background: oklch(0.82 0.035 150);

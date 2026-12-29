@@ -20,7 +20,11 @@ import pitcher from "@/assets/pitcher.asset.json";
 import batter from "@/assets/batter.asset.json";
 import glove from "@/assets/glove.asset.json";
 import openingVideo from "@/assets/opening-video.asset.json";
+import avatarJordan from "@/assets/avatar-jordan-davis.asset.json";
+import avatarKristin from "@/assets/avatar-kristin-watson.asset.json";
+import avatarCody from "@/assets/avatar-cody-fisher.asset.json";
 import { HeroVideo } from "@/components/hero-video";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -121,6 +125,7 @@ const quotes = [
     name: "Kristin Watson",
     role: "Slugger Squad player",
     initials: "KW",
+    avatar: avatarKristin.url,
     partner: "Leach.",
   },
   {
@@ -129,6 +134,7 @@ const quotes = [
     name: "Cody Fisher",
     role: "Proud baseball parent",
     initials: "CF",
+    avatar: avatarCody.url,
     partner: "Oakley LLC.",
   },
   {
@@ -137,6 +143,7 @@ const quotes = [
     name: "Jordan Davis",
     role: "MVP Grind player",
     initials: "JD",
+    avatar: avatarJordan.url,
     partner: "Fieldwork.",
   },
 ];
@@ -230,9 +237,18 @@ function Home() {
         )}
         <div className="hero-community">
           <div className="avatar-stack">
-            <span>JD</span>
-            <span>KW</span>
-            <span>CF</span>
+            <Avatar className="hero-avatar">
+              <AvatarImage src={avatarJordan.url} alt="Jordan Davis" width={37} height={37} />
+              <AvatarFallback className="bg-transparent">JD</AvatarFallback>
+            </Avatar>
+            <Avatar className="hero-avatar">
+              <AvatarImage src={avatarKristin.url} alt="Kristin Watson" width={37} height={37} />
+              <AvatarFallback className="bg-transparent">KW</AvatarFallback>
+            </Avatar>
+            <Avatar className="hero-avatar">
+              <AvatarImage src={avatarCody.url} alt="Cody Fisher" width={37} height={37} />
+              <AvatarFallback className="bg-transparent">CF</AvatarFallback>
+            </Avatar>
             <span className="avatar-count">+1k</span>
           </div>
           <p>
@@ -474,7 +490,16 @@ function Home() {
                     <CircleDot size={18} />
                     {q.partner}
                   </span>
-                  <span className={`quote-avatar avatar-${offset}`}>{q.initials}</span>
+                  <Avatar className={`quote-avatar avatar-${offset}`}>
+                    <AvatarImage
+                      src={q.avatar}
+                      alt={`${q.name} profile`}
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                    />
+                    <AvatarFallback className="bg-transparent">{q.initials}</AvatarFallback>
+                  </Avatar>
                 </div>
                 <span className="quote-mark">“</span>
                 <blockquote>{q.quote}</blockquote>
