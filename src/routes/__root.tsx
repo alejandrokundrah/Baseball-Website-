@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import "@fontsource-variable/inter-tight";
 import appCss from "../styles.css?url";
+import motionCss from "../motion.css?url";
 
 function NotFoundComponent() {
   return (
@@ -93,6 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: motionCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),

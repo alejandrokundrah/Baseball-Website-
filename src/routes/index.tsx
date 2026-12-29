@@ -12,6 +12,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { CountUp, Loader, Motion } from "@/components/motion";
 import { photos } from "@/lib/photos";
 import { HeroVideo } from "@/components/hero-video";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -219,6 +220,8 @@ function Home() {
 
   return (
     <main className="shell">
+      <Loader />
+      <Motion />
       <section className="hero" id="home">
         <img className="cover" src={photos.hero} alt="Pitcher throwing from the mound" />
         {HERO_VIDEO && <HeroVideo src={HERO_VIDEO} poster={photos.hero} />}
@@ -293,7 +296,7 @@ function Home() {
               <b>
                 <BallIcon size={17} />
               </b>
-              100+
+              <CountUp to={100} />
             </span>{" "}
             locations, catering to players of all skill levels. From <br /> cutting-edge facilities
             in{" "}
@@ -321,6 +324,7 @@ function Home() {
           All Levels
         </h2>
         <button
+          key={big.name}
           className="card big"
           onClick={() => open({ title: big.name, body: big.description })}
         >
@@ -434,7 +438,7 @@ function Home() {
         {[0, 1].map((offset) => {
           const q = quotes[wrap(quote + offset, quotes.length)]!;
           return (
-            <article key={q.name}>
+            <article key={`${quote}-${q.name}`}>
               <div className="row">
                 <span className="program-chip">
                   <BallIcon size={26} />
