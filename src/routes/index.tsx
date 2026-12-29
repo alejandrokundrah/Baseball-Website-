@@ -1,48 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
-  ArrowUpRight,
   ArrowRight,
-  ArrowLeft,
+  ArrowUp,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Menu,
-  X,
-  MoveDown,
+  Mouse,
   Plus,
-  Minus,
-  CircleDot,
-  Trophy,
-  Target,
-  Users,
-  Check,
+  Search,
+  X,
 } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import pitcher from "@/assets/pitcher.asset.json";
-import batter from "@/assets/batter.asset.json";
-import glove from "@/assets/glove.asset.json";
-import openingVideo from "@/assets/opening-video.asset.json";
-import avatarJordan from "@/assets/avatar-jordan-davis.asset.json";
-import avatarKristin from "@/assets/avatar-kristin-watson.asset.json";
-import avatarCody from "@/assets/avatar-cody-fisher.asset.json";
-import ihbLogo from "@/assets/ihb-logomark.asset.json";
 import { HeroVideo } from "@/components/hero-video";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+
+// Set to "/videos/opening.mp4" after adding that file to public/videos.
+const HERO_VIDEO = "";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "IHB — Find your game. Find your people." },
+      { title: "IHB — Join a passionate baseball community" },
       {
         name: "description",
-        content:
-          "A community built around the love of baseball. Explore IHB's training programs, expert coaching, and community games for every skill level.",
+        content: "Baseball training for every level. Find your game and your people at IHB.",
       },
-      { property: "og:title", content: "IHB — Find your game. Find your people." },
-      {
-        property: "og:description",
-        content: "Baseball training for every level. Better players, stronger community.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -51,136 +34,168 @@ export const Route = createFileRoute("/")({
 const programs = [
   {
     name: "Rookie Ready",
-    tag: "Beginner",
-    age: "Ages 8–14",
-    description:
-      "Big dreams start with the basics. Build confidence with hands-on hitting, throwing, and fielding in a fun, supportive team environment.",
-    features: [
-      "Small-group coaching",
-      "Fundamentals & game awareness",
-      "Two 60-minute sessions each week",
-    ],
+    tags: ["Beginner", "Basics"],
+    image: "/images/rookie.jpg",
+    description: "Hands-on hitting, throwing and fielding basics for ages 8–14.",
   },
   {
     name: "IHB Squad",
-    tag: "Intermediate",
-    age: "Ages 12–18",
-    description:
-      "Find your rhythm and your team. Refine your technique, improve game-day decision making, and turn practice into performance.",
-    features: [
-      "Position-specific training",
-      "Team scrimmages & strategy",
-      "Two 90-minute sessions each week",
-    ],
+    tags: ["Intermediate", "Team play"],
+    image: "/images/squad.jpg",
+    description: "Position-specific training and scrimmages for ages 12–18.",
   },
   {
     name: "MVP Grind",
-    tag: "Advanced",
-    age: "Ages 16+",
-    description:
-      "For players ready to raise the bar. Focused coaching, purposeful reps, and individual feedback help you reach your next level.",
-    features: [
-      "Individual performance feedback",
-      "Strength & conditioning",
-      "Three 90-minute sessions each week",
-    ],
+    tags: ["Advanced", "Performance"],
+    image: "/images/mvp.jpg",
+    description: "Individual feedback, strength and conditioning for ages 16+.",
   },
-];
+] as const;
+
 const games = [
   {
     name: "Home Run Derby",
-    day: "SAT, APR 10",
-    time: "10:00 AM – 1:00 PM",
     detail:
-      "Step up to the plate for a friendly power-hitting challenge. All skill levels welcome — bring your bat, your teammates, and your best swing.",
-    place: "Main diamond · All levels",
+      "This event is all about power hitting, where players aim to hit the most home runs and claim the slugger crown.",
+    when: "Saturday, April 10, 2027 · 10:00 AM – 1:00 PM",
   },
   {
     name: "Diamond Showdown",
-    day: "SAT, APR 17",
-    time: "11:00 AM – 3:00 PM",
-    detail:
-      "A friendly team scrimmage with plenty of time on the field. Meet fellow players and put your training into action.",
-    place: "Main diamond · Ages 12+",
+    detail: "A friendly team scrimmage with plenty of time on the field.",
+    when: "Saturday, April 17, 2027 · 11:00 AM – 3:00 PM",
   },
   {
     name: "Fastpitch Frenzy",
-    day: "SUN, APR 25",
-    time: "9:00 AM – 12:00 PM",
-    detail:
-      "A morning dedicated to pitching and hitting, with coach-led challenges and friendly competition.",
-    place: "Training diamond · All levels",
+    detail: "A morning of pitching and hitting with coach-led challenges.",
+    when: "Sunday, April 25, 2027 · 9:00 AM – 12:00 PM",
   },
   {
     name: "All-Star Weekend",
-    day: "SAT, MAY 1",
-    time: "10:00 AM – 4:00 PM",
-    detail:
-      "Celebrate the game with skills challenges, community games, and a full day of baseball with the IHB family.",
-    place: "Academy grounds · Everyone welcome",
+    detail: "Skills challenges, community games and a full day of baseball.",
+    when: "Saturday, May 1, 2027 · 10:00 AM – 4:00 PM",
   },
 ];
+
 const quotes = [
   {
-    quote: "The coaching here transformed my game. I’m more confident at the plate than ever.",
     name: "Kristin Watson",
     role: "IHB Squad player",
-    initials: "KW",
-    avatar: avatarKristin.url,
-    partner: "Leach.",
+    program: "IHB Squad",
+    avatar: "/images/avatar-2.jpg",
+    text: "The coaching here transformed my game. I’m more confident at the plate!",
   },
   {
-    quote:
-      "My kid loves the Rookie Ready sessions. It’s incredible to see them learn and fall in love with the game!",
     name: "Cody Fisher",
-    role: "Proud baseball parent",
-    initials: "CF",
-    avatar: avatarCody.url,
-    partner: "Oakley LLC.",
+    role: "Baseball parent",
+    program: "Rookie Ready",
+    avatar: "/images/avatar-3.jpg",
+    text: "My kid loves the Rookie Ready sessions. It’s incredible to see them learn!",
   },
   {
-    quote:
-      "More than a place to train. It’s a team that pushes you to be better and always has your back.",
     name: "Jordan Davis",
     role: "MVP Grind player",
-    initials: "JD",
-    avatar: avatarJordan.url,
-    partner: "Fieldwork.",
+    program: "MVP Grind",
+    avatar: "/images/avatar-1.jpg",
+    text: "More than a place to train. It’s a team that pushes you to be better.",
   },
 ];
+
+type Panel = { title: string; body: string } | "search" | null;
+
+const joinPanel = {
+  title: "Join IHB",
+  body: "Enrollment is not open yet. Program and session availability will be announced at launch.",
+};
+const coachesPanel = {
+  title: "Our coaches",
+  body: "We meet each player where they are and build strong fundamentals. The coaching roster will be shared at launch.",
+};
+
 function Brand() {
   return (
-    <span className="brand">
-      <span className="brand-mark">
-        <img src={ihbLogo.url} alt="IHB logomark" width={54} height={54} />
+    <a className="brand" href="#home" aria-label="IHB home">
+      <span>
+        <img src="/images/logo-dark.png" alt="" />
       </span>
-      IHB<span className="brand-period">.</span>
-    </span>
+      IHB.
+    </a>
   );
 }
-function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
+
+function Label({ n, children }: { n: string; children: ReactNode }) {
   return (
-    <div className="section-label">
-      <span>{number}</span>
+    <div className="label">
+      <span>{n}</span>
       <span>{children}</span>
     </div>
   );
 }
-function RoundArrow({ direction = "up" }: { direction?: "up" | "right" }) {
+
+function Pill({
+  children,
+  onClick,
+  light,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  light?: boolean;
+}) {
   return (
-    <span className="round-arrow">
-      {direction === "up" ? <ArrowUpRight size={18} /> : <ArrowRight size={18} />}
-    </span>
+    <button className={light ? "pill light" : "pill"} onClick={onClick}>
+      {children}
+      <span>
+        <ArrowUpRight size={18} />
+      </span>
+    </button>
   );
 }
+
+function Arrows({ label, move }: { label: string; move: (step: number) => void }) {
+  return (
+    <div className="arrows">
+      <button aria-label={`Previous ${label}`} onClick={() => move(-1)}>
+        <ChevronLeft size={18} />
+      </button>
+      <button aria-label={`Next ${label}`} onClick={() => move(1)}>
+        <ChevronRight size={18} />
+      </button>
+    </div>
+  );
+}
+
+function BallIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.5 5.8c7 1 7 11.4 0 12.4M18.5 5.8c-7 1-7 11.4 0 12.4" />
+    </svg>
+  );
+}
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeGame, setActiveGame] = useState(0);
-  const [quoteIndex, setQuoteIndex] = useState(0);
-  const [dialog, setDialog] = useState<number | "join" | "coaches" | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-  const selectedProgram = typeof dialog === "number" ? programs[dialog] : undefined;
+  const [panel, setPanel] = useState<Panel>(null);
+  const [query, setQuery] = useState("");
+  const [first, setFirst] = useState(0);
+  const [game, setGame] = useState(0);
+  const [quote, setQuote] = useState(0);
+
+  const wrap = (value: number, length: number) => (value + length) % length;
+  const program = (offset: number) => programs[wrap(first + offset, programs.length)]!;
+  const big = program(0);
+  const open = (next: Panel) => {
+    setMenuOpen(false);
+    setPanel(next);
+  };
+
   const nav = (
     <>
       <a href="#home" onClick={() => setMenuOpen(false)}>
@@ -189,43 +204,39 @@ function Home() {
       <a href="#programs" onClick={() => setMenuOpen(false)}>
         Programs
       </a>
-      <button
-        onClick={() => {
-          setDialog("coaches");
-          setMenuOpen(false);
-        }}
-      >
-        Coaches
-      </button>
+      <button onClick={() => open(coachesPanel)}>Coaches</button>
       <a href="#schedule" onClick={() => setMenuOpen(false)}>
         Schedule
       </a>
     </>
   );
+
+  const results = [
+    ...programs.map((p) => ({ title: p.name, body: p.description })),
+    ...games.map((g) => ({ title: g.name, body: `${g.detail} ${g.when}.` })),
+  ].filter((r) => r.title.toLowerCase().includes(query.trim().toLowerCase()));
+
   return (
-    <main className="site-shell">
+    <main className="shell">
       <section className="hero" id="home">
-        <img
-          className="hero-image"
-          src={pitcher.url}
-          alt="Baseball pitcher mid-throw on a sunlit green diamond"
-          fetchPriority="high"
-        />
-        <HeroVideo src={openingVideo.url} poster={pitcher.url} />
+        <img className="cover" src="/images/hero.jpg" alt="Pitcher throwing from the mound" />
+        {HERO_VIDEO && <HeroVideo src={HERO_VIDEO} poster="/images/hero.jpg" />}
         <div className="hero-shade" />
-        <header className="header">
-          <a href="#home" className="logo-link" aria-label="IHB home">
-            <Brand />
-          </a>
-          <nav className="desktop-nav" aria-label="Main navigation">
+        <header>
+          <Brand />
+          <nav className="nav" aria-label="Main navigation">
             {nav}
+            <button className="search" aria-label="Search" onClick={() => open("search")}>
+              <Search size={18} />
+            </button>
           </nav>
-          <button className="pill-button trial-button" onClick={() => setDialog("join")}>
-            Find your program <RoundArrow />
-          </button>
+          <Pill light onClick={() => open(joinPanel)}>
+            Free Trial
+          </Pill>
           <button
-            className="mobile-menu"
+            className="burger"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X /> : <Menu />}
@@ -234,462 +245,300 @@ function Home() {
         {menuOpen && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
             {nav}
+            <button onClick={() => open("search")}>Search</button>
           </nav>
         )}
-        <div className="hero-community">
-          <div className="avatar-stack">
-            <Avatar className="hero-avatar">
-              <AvatarImage src={avatarJordan.url} alt="Jordan Davis" width={37} height={37} />
-              <AvatarFallback className="bg-transparent">JD</AvatarFallback>
-            </Avatar>
-            <Avatar className="hero-avatar">
-              <AvatarImage src={avatarKristin.url} alt="Kristin Watson" width={37} height={37} />
-              <AvatarFallback className="bg-transparent">KW</AvatarFallback>
-            </Avatar>
-            <Avatar className="hero-avatar">
-              <AvatarImage src={avatarCody.url} alt="Cody Fisher" width={37} height={37} />
-              <AvatarFallback className="bg-transparent">CF</AvatarFallback>
-            </Avatar>
-            <span className="avatar-count">+1k</span>
+        <div className="community">
+          <div className="faces">
+            {[1, 2, 3].map((i) => (
+              <img key={i} src={`/images/avatar-${i}.jpg`} alt="" />
+            ))}
           </div>
           <p>
-            A growing community of <strong>dedicated players</strong>
-            <br />
-            who share a love for the game.
-            <br />
-            Your next chapter starts on the diamond.
+            Join a growing community of <em>baseball enthusiasts</em> who’ve sharpened their skills
+            and boosted their confidence with our expert-led training. Be part of the success
+            stories!
           </p>
         </div>
-        <div className="hero-bottom">
-          <div>
-            <span className="eyebrow">BETTER TOGETHER. BETTER AT BASEBALL.</span>
-            <h1>
-              Join a passionate
-              <br />
-              community of baseball
-              <br />
-              enthusiasts<span className="yellow-text">.</span>
-            </h1>
-            <button className="pill-button dark-button hero-join" onClick={() => setDialog("join")}>
-              Join us <RoundArrow />
-            </button>
-          </div>
-          <a className="scroll-link" href="#about">
-            Scroll to explore <MoveDown size={16} />
-          </a>
+        <div className="headline">
+          <h1>
+            Join a Passionate <br />
+            Community of Baseball <br />
+            Enthusiasts!
+          </h1>
+          <Pill onClick={() => open(joinPanel)}>Join us</Pill>
         </div>
+        <a className="scroll" href="#about">
+          Scroll Down <Mouse size={18} />
+        </a>
       </section>
 
-      <section className="about section" id="about">
-        <div className="section-top">
-          <SectionLabel number="01">About us</SectionLabel>
-          <a className="text-link" href="#programs">
-            Get to know us <ArrowUpRight size={16} />
+      <section className="about" id="about">
+        <div className="row">
+          <Label n="01">About</Label>
+          <a className="more" href="#programs">
+            Learn more <ArrowUpRight size={18} />
           </a>
         </div>
-        <div className="about-copy">
-          <span className="floating-ball" aria-hidden="true">
-            ⚾
-          </span>
+        <div className="statement">
+          <div className="balls" aria-hidden="true">
+            <i />
+            <i />
+          </div>
           <p>
             We provide exceptional baseball{" "}
-            <span className="inline-photo">
-              <img src={pitcher.url} alt="" loading="lazy" />
+            <img className="inline-face" src="/images/about-player.jpg" alt="" /> training at <br />{" "}
+            over{" "}
+            <span className="chip tilted">
+              <b>
+                <BallIcon size={17} />
+              </b>
+              100+
             </span>{" "}
-            training at
-            <br className="desktop-break" /> over{" "}
-            <span className="yellow-pill">
-              <Target size={17} /> 100+
+            locations, catering to players of all skill levels. From <br /> cutting-edge facilities
+            in{" "}
+            <span className="chip">
+              <BallIcon />
             </span>{" "}
-            locations, catering to players of all skill levels.
-            <br className="desktop-break" /> From cutting-edge facilities in{" "}
-            <span className="yellow-pill">
-              <ArrowUpRight size={17} />
-            </span>{" "}
-            bustling cities to
-            <br className="desktop-break" /> picturesque fields in serene settings, we create the
-            <br className="desktop-break" />{" "}
-            <span className="highlight-text">
-              perfect environment for honing your skills
-              <br className="desktop-break" /> and enjoying the game you love.
-            </span>
+            bustling cities to picturesque <br /> fields in serene settings to create the{" "}
+            <em>perfect environment for</em> <br />{" "}
+            <em>honing your skills and enjoying the game you love</em>.
           </p>
-          <div className="about-seal">
-            <span />
-            <div>
-              <CircleDot size={26} />
-            </div>
-            <span />
-          </div>
-        </div>
-      </section>
-
-      <section className="programs section" id="programs">
-        <div className="section-heading">
-          <SectionLabel number="02">Programs</SectionLabel>
-          <h2>
-            Courses designed for
-            <br />
-            every level of the game.
-          </h2>
-        </div>
-        <div className="program-grid">
-          <button className="program-card rookie" onClick={() => setDialog(0)}>
-            <img src={batter.url} alt="Baseball player practicing a swing" loading="lazy" />
-            <div className="card-shade" />
-            <div className="card-tags">
-              <span>Beginner</span>
-              <span>Ages 8–14</span>
-            </div>
-            <div className="program-card-bottom">
-              <h3>
-                Rookie
-                <br />
-                Ready
-              </h3>
-              <RoundArrow />
-            </div>
-          </button>
-          <div className="program-side">
-            <div className="small-programs">
-              <button className="program-card squad" onClick={() => setDialog(1)}>
-                <span className="little-plus">
-                  <Plus size={19} />
-                </span>
-                <img src={pitcher.url} alt="Pitching training at IHB" loading="lazy" />
-                <span className="small-card-tag">GROW YOUR GAME</span>
-                <h3>IHB Squad</h3>
-                <ArrowUpRight size={21} />
-              </button>
-              <button className="program-card mvp" onClick={() => setDialog(2)}>
-                <img src={glove.url} alt="Baseball in a leather glove" loading="lazy" />
-                <div className="card-shade" />
-                <span className="small-card-tag">GO THE EXTRA INNING</span>
-                <h3>MVP Grind</h3>
-                <ArrowUpRight size={21} />
-              </button>
-            </div>
-            <div className="program-note">
-              <div className="note-line" />
-              <p>
-                From your very first swing to your next big win.
-                <br />
-                Discover a program built around you,
-                <br />
-                and a team that brings out your best.
-              </p>
-              <button
-                aria-label="Explore all programs"
-                className="black-circle"
-                onClick={() => setDialog("join")}
-              >
-                <ArrowUpRight size={20} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="schedule section" id="schedule">
-        <div className="schedule-left">
-          <SectionLabel number="03">Schedule</SectionLabel>
-          <h2>
-            <span className="highlight-text">Game on:</span>
-            <br />
-            Your next great
-            <br />
-            day on the diamond.
-          </h2>
-          <p className="muted-copy">
-            Good games. Great people. Check out what’s coming up
-            <br className="desktop-break" /> and make your next weekend a home run.
-          </p>
-          <div className="schedule-photo">
-            <img
-              src={batter.url}
-              alt="Player getting ready for a community baseball game"
-              loading="lazy"
-            />
+          <div className="seal" aria-hidden="true">
+            <i />
             <span>
-              SEE YOU ON THE FIELD <ArrowUpRight size={16} />
+              <BallIcon size={28} />
             </span>
+            <i />
           </div>
-        </div>
-        <div className="game-list">
-          <span className="eyebrow dark-eyebrow">THE COMMUNITY CALENDAR · SPRING 2027</span>
-          {games.map((game, i) => (
-            <div className={`game-row ${activeGame === i ? "active" : ""}`} key={game.name}>
-              <button
-                className="game-heading"
-                aria-expanded={activeGame === i}
-                onClick={() => setActiveGame(activeGame === i ? -1 : i)}
-              >
-                <span className="game-number">0{i + 1}</span>
-                <h3>{game.name}</h3>
-                <span className="game-toggle">
-                  {activeGame === i ? <Minus size={16} /> : <Plus size={16} />}
-                </span>
-              </button>
-              {activeGame === i && (
-                <div className="game-content">
-                  <div className="game-date">
-                    {game.day} <span> / </span> {game.time}
-                  </div>
-                  <p>{game.detail}</p>
-                  <span className="game-place">{game.place}</span>
-                  <span className="sample-label">Illustrative event · dates to be confirmed</span>
-                </div>
-              )}
-            </div>
-          ))}
-          <button
-            className="pill-button dark-button calendar-button"
-            onClick={() => setDialog("join")}
-          >
-            Find your team <RoundArrow />
-          </button>
         </div>
       </section>
 
-      <section className="testimonials section" id="community">
-        <div className="testimonial-intro">
-          <SectionLabel number="04">Our community</SectionLabel>
-          <div className="mini-photo">
-            <img src={pitcher.url} alt="An IHB player on the diamond" loading="lazy" />
-          </div>
+      <section className="programs ruled" id="programs">
+        <Label n="02">Programs</Label>
+        <h2>
+          Courses Designed for <br />
+          All Levels
+        </h2>
+        <button
+          className="card big"
+          onClick={() => open({ title: big.name, body: big.description })}
+        >
+          <img className="cover" src={big.image} alt="" />
+          <span className="tags">
+            {big.tags.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </span>
+          <strong>
+            {big.name.split(" ")[0]} <br />
+            {big.name.split(" ")[1]}
+          </strong>
+          <span className="go">
+            <ArrowUpRight />
+          </span>
+        </button>
+        {[1, 2].map((offset) => {
+          const p = program(offset);
+          return (
+            <button
+              key={p.name}
+              className={offset === 1 ? "card small outline" : "card small"}
+              onClick={() => open({ title: p.name, body: p.description })}
+            >
+              <img className={offset === 1 ? "thumb" : "cover"} src={p.image} alt="" />
+              <span className="plus">
+                <Plus size={18} />
+              </span>
+              <strong>{p.name}</strong>
+            </button>
+          );
+        })}
+        <div className="program-aside">
+          <Arrows label="program" move={(s) => setFirst(wrap(first + s, programs.length))} />
+          <p>
+            Discover the ideal program tailored to your unique goals, skill level, and aspirations,
+            ensuring the perfect fit for your baseball journey
+          </p>
+        </div>
+      </section>
+
+      <section className="schedule ruled" id="schedule">
+        <div>
+          <Label n="03">Schedule</Label>
           <h2>
-            From our
-            <br />
-            baseball
-            <br />
-            community.
+            <em>Game On :</em> <br />
+            Upcoming Match <br />
+            Schedule
           </h2>
-          <div className="carousel-controls">
-            <button
-              aria-label="Previous testimonials"
-              onClick={() => setQuoteIndex((quoteIndex + quotes.length - 1) % quotes.length)}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <button
-              className="black-circle"
-              aria-label="Next testimonials"
-              onClick={() => setQuoteIndex((quoteIndex + 1) % quotes.length)}
-            >
-              <ArrowRight size={18} />
-            </button>
-          </div>
+          <p className="muted">
+            Don’t miss a single inning! Check out our upcoming matches to stay updated on game
+            times, locations, and opponents.
+          </p>
+          <img className="match" src="/images/match.jpg" alt="Players during a match" />
         </div>
-        <div className="quote-grid">
-          {[0, 1].map((offset) => {
-            const q = quotes[(quoteIndex + offset) % quotes.length];
-            if (!q) return null;
-            return (
-              <article className="quote-card" key={q.name}>
-                <div className="quote-top">
-                  <span className="partner">
-                    <CircleDot size={18} />
-                    {q.partner}
-                  </span>
-                  <Avatar className={`quote-avatar avatar-${offset}`}>
-                    <AvatarImage
-                      src={q.avatar}
-                      alt={`${q.name} profile`}
-                      width={44}
-                      height={44}
-                      loading="lazy"
-                    />
-                    <AvatarFallback className="bg-transparent">{q.initials}</AvatarFallback>
-                  </Avatar>
+        <div>
+          <ol>
+            {games.map((g, i) => (
+              <li key={g.name} className={game === i ? "active" : undefined}>
+                <span className="num">0{i + 1}.</span>
+                <div>
+                  <button
+                    className="game-name"
+                    aria-expanded={game === i}
+                    onClick={() => setGame(i)}
+                  >
+                    {g.name}
+                  </button>
+                  {game === i && (
+                    <>
+                      <p className="muted">{g.detail}</p>
+                      <button
+                        className="details"
+                        onClick={() => open({ title: g.name, body: `${g.detail} ${g.when}.` })}
+                      >
+                        View Details
+                      </button>
+                    </>
+                  )}
                 </div>
-                <span className="quote-mark">“</span>
-                <blockquote>{q.quote}</blockquote>
-                <div className="quote-author">
-                  <strong>{q.name}</strong>
-                  <span>{q.role}</span>
-                </div>
-              </article>
-            );
-          })}
+                {game === i ? (
+                  <img src="/images/derby.jpg" alt="" />
+                ) : (
+                  <button
+                    className="chevron"
+                    aria-label={`Show ${g.name}`}
+                    onClick={() => setGame(i)}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ol>
+          <Pill onClick={() => open(joinPanel)}>Join us</Pill>
         </div>
       </section>
 
-      <section className="join-section" id="join">
-        <img
-          src={glove.url}
-          alt="Close-up of a baseball nestled in a leather glove"
-          loading="lazy"
-        />
-        <div className="join-shade" />
-        <SectionLabel number="05">Join us</SectionLabel>
-        <div className="join-card">
-          <span className="eyebrow dark-eyebrow">YOUR TEAM IS WAITING</span>
+      <section className="testimonials ruled" id="community">
+        <div className="intro">
+          <Label n="04">Testimonial</Label>
+          <img src="/images/community.jpg" alt="Player on the field" />
           <h2>
-            Join the team today
-            <br />
-            and start{" "}
-            <span className="yellow-pill">
-              <ArrowUpRight size={24} />
+            From Our <br />
+            Baseball <br />
+            Community
+          </h2>
+          <Arrows label="testimonial" move={(s) => setQuote(wrap(quote + s, quotes.length))} />
+        </div>
+        {[0, 1].map((offset) => {
+          const q = quotes[wrap(quote + offset, quotes.length)]!;
+          return (
+            <article key={q.name}>
+              <div className="row">
+                <span className="program-chip">
+                  <BallIcon size={26} />
+                  {q.program}
+                </span>
+                <img src={q.avatar} alt="" />
+              </div>
+              <span className="mark">“</span>
+              <blockquote>{q.text}</blockquote>
+              <footer>
+                <strong>{q.name}</strong>
+                <span>{q.role}</span>
+                <span>Sample testimonial</span>
+              </footer>
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="join" id="join">
+        <img className="cover" src="/images/join.jpg" alt="" />
+        <Label n="05">Join us</Label>
+        <div className="join-card">
+          <h2>
+            Join the team today and <br />
+            start{" "}
+            <span className="chip">
+              <BallIcon />
             </span>{" "}
-            your journey
-            <br />
+            your journey <br />
             toward excellence!
           </h2>
-          <p>
-            A little practice. A lot of possibility.
-            <br />
-            Find your people and your place on the diamond.
+          <p className="muted">
+            <button onClick={() => open(joinPanel)}>Join our team</button>
+            <ArrowUpRight size={15} /> to grow your skills, connect with a supportive community, and
+            achieve your goals. Start your journey to excellence today!
           </p>
-          <button className="pill-button dark-button" onClick={() => setDialog("join")}>
-            Let’s play ball <RoundArrow />
-          </button>
-          <div className="join-small-photo">
-            <img src={batter.url} alt="A player improving their batting skills" loading="lazy" />
-          </div>
+          <img src="/images/runner.jpg" alt="Player running the bases" />
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="footer-top">
-          <a href="#home" aria-label="IHB home">
-            <Brand />
-          </a>
-          <span className="footer-tag">FOR THE LOVE OF THE GAME.</span>
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <Brand />
         </div>
-        <div className="footer-middle">
+        <div className="footer-pitch">
           <h2>
-            We’re dedicated to
-            <br />
-            empowering baseball players
-            <br />
+            We’re dedicated to <br />
+            empowering baseball players <br />
             of all skill levels.
           </h2>
-          <div className="footer-ball">
-            <CircleDot size={92} />
-            <ArrowUpRight size={24} />
+          <div>
+            <BallIcon size={310} />
+            <img src="/images/gear.jpg" alt="Glove, balls and bat" />
           </div>
         </div>
-        <div className="footer-details">
-          <span>Great players start with a great community.</span>
-          <a href="#programs">
-            Find your program <ArrowUpRight size={15} />
-          </a>
-          <a href="#schedule">
-            See what’s coming up <ArrowUpRight size={15} />
-          </a>
-        </div>
+        {/* Placeholder contact details: replace before launch. */}
+        <address>
+          <span>123 Baseball Lane, Sports City, USA</span>
+          <span>+1 (555) 123-4567</span>
+          <span>info@example.com</span>
+        </address>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} IHB. All rights reserved.</span>
-          <nav aria-label="Footer navigation">{nav}</nav>
-          <a className="back-top" href="#home" aria-label="Back to top">
-            <ArrowUpRight size={18} />
-          </a>
+          <small>
+            © {new Date().getFullYear()} IHB All Rights Reserved · Sample stories and contact
+            details
+          </small>
+          <nav aria-label="Footer navigation">
+            {nav}
+            <a className="top" href="#home" aria-label="Back to top">
+              <ArrowUp size={18} />
+            </a>
+          </nav>
         </div>
-        <span className="demo-note">
-          Academy concept · Program information and community stories are illustrative.
-        </span>
       </footer>
 
-      <Dialog
-        open={dialog !== null}
-        onOpenChange={(open) => {
-          if (!open) setDialog(null);
-        }}
-      >
-        <DialogContent className="slugger-dialog">
-          {selectedProgram ? (
+      <Dialog open={panel !== null} onOpenChange={(isOpen) => !isOpen && setPanel(null)}>
+        <DialogContent className="ihb-dialog">
+          {panel === "search" ? (
             <>
-              <span className="dialog-icon">
-                <Target size={25} />
-              </span>
-              <DialogTitle>{selectedProgram.name}</DialogTitle>
-              <DialogDescription>{selectedProgram.description}</DialogDescription>
-              <div className="dialog-tags">
-                <span>{selectedProgram.tag}</span>
-                <span>{selectedProgram.age}</span>
-              </div>
-              <ul className="feature-list">
-                {selectedProgram.features.map((feature) => (
-                  <li key={feature}>
-                    <Check size={18} />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="dialog-info">
-                This is a preview of the IHB academy. Enrollment and session availability will be
-                announced when the academy launches.
-              </div>
-              <button className="pill-button dark-button" onClick={() => setDialog("join")}>
-                Compare programs <RoundArrow />
-              </button>
+              <DialogTitle>Search</DialogTitle>
+              <DialogDescription>Find a program or event.</DialogDescription>
+              <input
+                type="search"
+                aria-label="Search programs and events"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              {results.map((r) => (
+                <button key={r.title} className="result" onClick={() => setPanel(r)}>
+                  {r.title}
+                  <ArrowRight size={18} />
+                </button>
+              ))}
+              {results.length === 0 && <p>No matches.</p>}
             </>
-          ) : dialog === "coaches" ? (
+          ) : panel ? (
             <>
-              <span className="dialog-icon">
-                <Users size={25} />
-              </span>
-              <DialogTitle>Great coaches. Even better teammates.</DialogTitle>
-              <DialogDescription>
-                Our coaching philosophy is simple: meet each player where they are, build strong
-                fundamentals, and keep the love of the game at the heart of every session.
-              </DialogDescription>
-              <div className="coach-values">
-                <div>
-                  <Target />
-                  <h3>Purposeful practice</h3>
-                  <p>Focused drills and personal feedback that make every rep count.</p>
-                </div>
-                <div>
-                  <Trophy />
-                  <h3>Progress over perfection</h3>
-                  <p>A supportive space to learn, take chances, and celebrate improvement.</p>
-                </div>
-                <div>
-                  <Users />
-                  <h3>A team-first mindset</h3>
-                  <p>Respect, encouragement, and a community that grows together.</p>
-                </div>
-              </div>
-              <p className="dialog-info">
-                The full coaching roster will be shared when the academy launches.
-              </p>
+              <DialogTitle>{panel.title}</DialogTitle>
+              <DialogDescription>{panel.body}</DialogDescription>
             </>
-          ) : (
-            <>
-              <span className="dialog-icon">
-                <CircleDot size={25} />
-              </span>
-              <DialogTitle>Find your place on the diamond.</DialogTitle>
-              <DialogDescription>
-                Every player has a starting point. Explore the program that feels right for you.
-              </DialogDescription>
-              <div className="program-picker">
-                {programs.map((p, i) => (
-                  <button key={p.name} onClick={() => setDialog(i)}>
-                    <span>
-                      <strong>{p.name}</strong>
-                      <small>
-                        {p.tag} · {p.age}
-                      </small>
-                    </span>
-                    <ArrowUpRight size={22} />
-                  </button>
-                ))}
-              </div>
-              <p className="dialog-info">
-                Explore our academy concept. Enrollment is not open yet — no booking or payment is
-                required.
-              </p>
-            </>
-          )}
+          ) : null}
         </DialogContent>
       </Dialog>
-      {hydrated && (
-        <span className="sr-only" data-testid="site-ready">
-          Website ready
-        </span>
-      )}
     </main>
   );
 }
