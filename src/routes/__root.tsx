@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Slugger — Baseball & Community" },
+      { title: "IHB — Baseball & Community" },
       {
         name: "description",
-        content: "Baseball training for every level. Find your game and your people at Slugger.",
+        content: "Baseball training for every level. Find your game and your people at IHB.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Slugger — Baseball & Community" },
+      { property: "og:title", content: "IHB — Baseball & Community" },
       {
         property: "og:description",
-        content: "Baseball training for every level. Find your game and your people at Slugger.",
+        content: "Baseball training for every level. Find your game and your people at IHB.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

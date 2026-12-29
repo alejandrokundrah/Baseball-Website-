@@ -23,19 +23,20 @@ import openingVideo from "@/assets/opening-video.asset.json";
 import avatarJordan from "@/assets/avatar-jordan-davis.asset.json";
 import avatarKristin from "@/assets/avatar-kristin-watson.asset.json";
 import avatarCody from "@/assets/avatar-cody-fisher.asset.json";
+import ihbLogo from "@/assets/ihb-logomark.asset.json";
 import { HeroVideo } from "@/components/hero-video";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Slugger — Find your game. Find your people." },
+      { title: "IHB — Find your game. Find your people." },
       {
         name: "description",
         content:
-          "A community built around the love of baseball. Explore Slugger's training programs, expert coaching, and community games for every skill level.",
+          "A community built around the love of baseball. Explore IHB's training programs, expert coaching, and community games for every skill level.",
       },
-      { property: "og:title", content: "Slugger — Find your game. Find your people." },
+      { property: "og:title", content: "IHB — Find your game. Find your people." },
       {
         property: "og:description",
         content: "Baseball training for every level. Better players, stronger community.",
@@ -61,7 +62,7 @@ const programs = [
     ],
   },
   {
-    name: "Slugger Squad",
+    name: "IHB Squad",
     tag: "Intermediate",
     age: "Ages 12–18",
     description:
@@ -115,7 +116,7 @@ const games = [
     day: "SAT, MAY 1",
     time: "10:00 AM – 4:00 PM",
     detail:
-      "Celebrate the game with skills challenges, community games, and a full day of baseball with the Slugger family.",
+      "Celebrate the game with skills challenges, community games, and a full day of baseball with the IHB family.",
     place: "Academy grounds · Everyone welcome",
   },
 ];
@@ -123,7 +124,7 @@ const quotes = [
   {
     quote: "The coaching here transformed my game. I’m more confident at the plate than ever.",
     name: "Kristin Watson",
-    role: "Slugger Squad player",
+    role: "IHB Squad player",
     initials: "KW",
     avatar: avatarKristin.url,
     partner: "Leach.",
@@ -151,9 +152,9 @@ function Brand() {
   return (
     <span className="brand">
       <span className="brand-mark">
-        <CircleDot size={25} />
+        <img src={ihbLogo.url} alt="IHB logomark" width={54} height={54} />
       </span>
-      Slugger<span className="brand-period">.</span>
+      IHB<span className="brand-period">.</span>
     </span>
   );
 }
@@ -213,7 +214,7 @@ function Home() {
         <HeroVideo src={openingVideo.url} poster={pitcher.url} />
         <div className="hero-shade" />
         <header className="header">
-          <a href="#home" className="logo-link" aria-label="Slugger home">
+          <a href="#home" className="logo-link" aria-label="IHB home">
             <Brand />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -355,9 +356,9 @@ function Home() {
                 <span className="little-plus">
                   <Plus size={19} />
                 </span>
-                <img src={pitcher.url} alt="Pitching training at Slugger" loading="lazy" />
+                <img src={pitcher.url} alt="Pitching training at IHB" loading="lazy" />
                 <span className="small-card-tag">GROW YOUR GAME</span>
-                <h3>Slugger Squad</h3>
+                <h3>IHB Squad</h3>
                 <ArrowUpRight size={21} />
               </button>
               <button className="program-card mvp" onClick={() => setDialog(2)}>
@@ -454,7 +455,7 @@ function Home() {
         <div className="testimonial-intro">
           <SectionLabel number="04">Our community</SectionLabel>
           <div className="mini-photo">
-            <img src={pitcher.url} alt="A Slugger player on the diamond" loading="lazy" />
+            <img src={pitcher.url} alt="An IHB player on the diamond" loading="lazy" />
           </div>
           <h2>
             From our
@@ -550,7 +551,7 @@ function Home() {
 
       <footer className="footer">
         <div className="footer-top">
-          <a href="#home" aria-label="Slugger home">
+          <a href="#home" aria-label="IHB home">
             <Brand />
           </a>
           <span className="footer-tag">FOR THE LOVE OF THE GAME.</span>
@@ -578,7 +579,7 @@ function Home() {
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Slugger. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} IHB. All rights reserved.</span>
           <nav aria-label="Footer navigation">{nav}</nav>
           <a className="back-top" href="#home" aria-label="Back to top">
             <ArrowUpRight size={18} />
@@ -616,8 +617,8 @@ function Home() {
                 ))}
               </ul>
               <div className="dialog-info">
-                This is a preview of the Slugger academy. Enrollment and session availability will
-                be announced when the academy launches.
+                This is a preview of the IHB academy. Enrollment and session availability will be
+                announced when the academy launches.
               </div>
               <button className="pill-button dark-button" onClick={() => setDialog("join")}>
                 Compare programs <RoundArrow />
