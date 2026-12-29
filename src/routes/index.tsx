@@ -12,6 +12,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { photos } from "@/lib/photos";
 import { HeroVideo } from "@/components/hero-video";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -35,19 +36,19 @@ const programs = [
   {
     name: "Rookie Ready",
     tags: ["Beginner", "Basics"],
-    image: "/images/rookie.jpg",
+    image: photos.rookie,
     description: "Hands-on hitting, throwing and fielding basics for ages 8–14.",
   },
   {
     name: "IHB Squad",
     tags: ["Intermediate", "Team play"],
-    image: "/images/squad.jpg",
+    image: photos.squad,
     description: "Position-specific training and scrimmages for ages 12–18.",
   },
   {
     name: "MVP Grind",
     tags: ["Advanced", "Performance"],
-    image: "/images/mvp.jpg",
+    image: photos.mvp,
     description: "Individual feedback, strength and conditioning for ages 16+.",
   },
 ] as const;
@@ -81,21 +82,21 @@ const quotes = [
     name: "Kristin Watson",
     role: "IHB Squad player",
     program: "IHB Squad",
-    avatar: "/images/avatar-2.jpg",
+    avatar: "/images/avatar-2.svg",
     text: "The coaching here transformed my game. I’m more confident at the plate!",
   },
   {
     name: "Cody Fisher",
     role: "Baseball parent",
     program: "Rookie Ready",
-    avatar: "/images/avatar-3.jpg",
+    avatar: "/images/avatar-3.svg",
     text: "My kid loves the Rookie Ready sessions. It’s incredible to see them learn!",
   },
   {
     name: "Jordan Davis",
     role: "MVP Grind player",
     program: "MVP Grind",
-    avatar: "/images/avatar-1.jpg",
+    avatar: "/images/avatar-1.svg",
     text: "More than a place to train. It’s a team that pushes you to be better.",
   },
 ];
@@ -219,8 +220,8 @@ function Home() {
   return (
     <main className="shell">
       <section className="hero" id="home">
-        <img className="cover" src="/images/hero.jpg" alt="Pitcher throwing from the mound" />
-        {HERO_VIDEO && <HeroVideo src={HERO_VIDEO} poster="/images/hero.jpg" />}
+        <img className="cover" src={photos.hero} alt="Pitcher throwing from the mound" />
+        {HERO_VIDEO && <HeroVideo src={HERO_VIDEO} poster={photos.hero} />}
         <div className="hero-shade" />
         <header>
           <Brand />
@@ -251,7 +252,7 @@ function Home() {
         <div className="community">
           <div className="faces">
             {[1, 2, 3].map((i) => (
-              <img key={i} src={`/images/avatar-${i}.jpg`} alt="" />
+              <img key={i} src={`/images/avatar-${i}.svg`} alt="" />
             ))}
           </div>
           <p>
@@ -287,8 +288,7 @@ function Home() {
           </div>
           <p>
             We provide exceptional baseball{" "}
-            <img className="inline-face" src="/images/about-player.jpg" alt="" /> training at <br />{" "}
-            over{" "}
+            <img className="inline-face" src={photos.aboutPlayer} alt="" /> training at <br /> over{" "}
             <span className="chip tilted">
               <b>
                 <BallIcon size={17} />
@@ -375,7 +375,7 @@ function Home() {
             Don’t miss a single inning! Check out our upcoming matches to stay updated on game
             times, locations, and opponents.
           </p>
-          <img className="match" src="/images/match.jpg" alt="Players during a match" />
+          <img className="match" src={photos.match} alt="Players during a match" />
         </div>
         <div>
           <ol>
@@ -403,7 +403,7 @@ function Home() {
                   )}
                 </div>
                 {game === i ? (
-                  <img src="/images/derby.jpg" alt="" />
+                  <img src={photos.derby} alt="" />
                 ) : (
                   <button
                     className="chevron"
@@ -423,7 +423,7 @@ function Home() {
       <section className="testimonials ruled" id="community">
         <div className="intro">
           <Label n="04">Testimonial</Label>
-          <img src="/images/community.jpg" alt="Player on the field" />
+          <img src={photos.community} alt="Player on the field" />
           <h2>
             From Our <br />
             Baseball <br />
@@ -455,7 +455,7 @@ function Home() {
       </section>
 
       <section className="join" id="join">
-        <img className="cover" src="/images/join.jpg" alt="" />
+        <img className="cover" src={photos.join} alt="" />
         <Label n="05">Join us</Label>
         <div className="join-card">
           <h2>
@@ -472,7 +472,7 @@ function Home() {
             <ArrowUpRight size={15} /> to grow your skills, connect with a supportive community, and
             achieve your goals. Start your journey to excellence today!
           </p>
-          <img src="/images/runner.jpg" alt="Player running the bases" />
+          <img src={photos.runner} alt="Player running the bases" />
         </div>
       </section>
 
@@ -488,7 +488,7 @@ function Home() {
           </h2>
           <div>
             <BallIcon size={310} />
-            <img src="/images/gear.jpg" alt="Glove, balls and bat" />
+            <img src={photos.gear} alt="Glove, balls and bat" />
           </div>
         </div>
         {/* Placeholder contact details: replace before launch. */}
