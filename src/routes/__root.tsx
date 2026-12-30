@@ -11,6 +11,7 @@ import {
 import { type ReactNode } from "react";
 
 import "@fontsource-variable/inter-tight";
+import { Loader } from "../components/motion";
 import appCss from "../styles.css?url";
 import motionCss from "../motion.css?url";
 
@@ -123,7 +124,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {/* Required: nested routes render here. Removing <Loader />
+      <Outlet /> breaks all child routes. */}
+      <Loader />
       <Outlet />
     </QueryClientProvider>
   );

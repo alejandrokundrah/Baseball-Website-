@@ -1,21 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import {
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Menu,
-  Mouse,
-  Plus,
-  Search,
-  X,
-} from "lucide-react";
-import { CountUp, Loader, Motion } from "@/components/motion";
-import { photos } from "@/lib/photos";
+import { useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Mouse, Plus } from "lucide-react";
 import { HeroVideo } from "@/components/hero-video";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { CountUp } from "@/components/motion";
+import { BallIcon, joinPanel, Label, Pill, Site, SiteHeader, useSite } from "@/components/site";
+import { games, programs } from "@/lib/data";
+import { photos } from "@/lib/photos";
 
 // Set to "/videos/opening.mp4" after adding that file to public/videos.
 const HERO_VIDEO = "";
@@ -30,53 +20,8 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Home,
+  component: HomePage,
 });
-
-const programs = [
-  {
-    name: "Rookie Ready",
-    tags: ["Beginner", "Basics"],
-    image: photos.rookie,
-    description: "Hands-on hitting, throwing and fielding basics for ages 8–14.",
-  },
-  {
-    name: "IHB Squad",
-    tags: ["Intermediate", "Team play"],
-    image: photos.squad,
-    description: "Position-specific training and scrimmages for ages 12–18.",
-  },
-  {
-    name: "MVP Grind",
-    tags: ["Advanced", "Performance"],
-    image: photos.mvp,
-    description: "Individual feedback, strength and conditioning for ages 16+.",
-  },
-] as const;
-
-const games = [
-  {
-    name: "Home Run Derby",
-    detail:
-      "This event is all about power hitting, where players aim to hit the most home runs and claim the slugger crown.",
-    when: "Saturday, April 10, 2027 · 10:00 AM – 1:00 PM",
-  },
-  {
-    name: "Diamond Showdown",
-    detail: "A friendly team scrimmage with plenty of time on the field.",
-    when: "Saturday, April 17, 2027 · 11:00 AM – 3:00 PM",
-  },
-  {
-    name: "Fastpitch Frenzy",
-    detail: "A morning of pitching and hitting with coach-led challenges.",
-    when: "Sunday, April 25, 2027 · 9:00 AM – 12:00 PM",
-  },
-  {
-    name: "All-Star Weekend",
-    detail: "Skills challenges, community games and a full day of baseball.",
-    when: "Saturday, May 1, 2027 · 10:00 AM – 4:00 PM",
-  },
-];
 
 const quotes = [
   {
@@ -102,56 +47,6 @@ const quotes = [
   },
 ];
 
-type Panel = { title: string; body: string } | "search" | null;
-
-const joinPanel = {
-  title: "Join IHB",
-  body: "Enrollment is not open yet. Program and session availability will be announced at launch.",
-};
-const coachesPanel = {
-  title: "Our coaches",
-  body: "We meet each player where they are and build strong fundamentals. The coaching roster will be shared at launch.",
-};
-
-function Brand() {
-  return (
-    <a className="brand" href="#home" aria-label="IHB home">
-      <span>
-        <img src="/images/logo-dark.png" alt="" />
-      </span>
-      IHB.
-    </a>
-  );
-}
-
-function Label({ n, children }: { n: string; children: ReactNode }) {
-  return (
-    <div className="label">
-      <span>{n}</span>
-      <span>{children}</span>
-    </div>
-  );
-}
-
-function Pill({
-  children,
-  onClick,
-  light,
-}: {
-  children: ReactNode;
-  onClick: () => void;
-  light?: boolean;
-}) {
-  return (
-    <button className={light ? "pill light" : "pill"} onClick={onClick}>
-      {children}
-      <span>
-        <ArrowUpRight size={18} />
-      </span>
-    </button>
-  );
-}
-
 function Arrows({ label, move }: { label: string; move: (step: number) => void }) {
   return (
     <div className="arrows">
@@ -165,27 +60,16 @@ function Arrows({ label, move }: { label: string; move: (step: number) => void }
   );
 }
 
-function BallIcon({ size = 22 }: { size?: number }) {
+function HomePage() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M5.5 5.8c7 1 7 11.4 0 12.4M18.5 5.8c-7 1-7 11.4 0 12.4" />
-    </svg>
+    <Site>
+      <Home />
+    </Site>
   );
 }
 
 function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [panel, setPanel] = useState<Panel>(null);
-  const [query, setQuery] = useState("");
+  const { open } = useSite();
   const [first, setFirst] = useState(0);
   const [game, setGame] = useState(0);
   const [quote, setQuote] = useState(0);
@@ -193,65 +77,13 @@ function Home() {
   const wrap = (value: number, length: number) => (value + length) % length;
   const program = (offset: number) => programs[wrap(first + offset, programs.length)]!;
   const big = program(0);
-  const open = (next: Panel) => {
-    setMenuOpen(false);
-    setPanel(next);
-  };
-
-  const nav = (
-    <>
-      <a href="#home" onClick={() => setMenuOpen(false)}>
-        Home
-      </a>
-      <a href="#programs" onClick={() => setMenuOpen(false)}>
-        Programs
-      </a>
-      <button onClick={() => open(coachesPanel)}>Coaches</button>
-      <a href="#schedule" onClick={() => setMenuOpen(false)}>
-        Schedule
-      </a>
-    </>
-  );
-
-  const results = [
-    ...programs.map((p) => ({ title: p.name, body: p.description })),
-    ...games.map((g) => ({ title: g.name, body: `${g.detail} ${g.when}.` })),
-  ].filter((r) => r.title.toLowerCase().includes(query.trim().toLowerCase()));
-
   return (
-    <main className="shell">
-      <Loader />
-      <Motion />
+    <>
       <section className="hero" id="home">
         <img className="cover" src={photos.hero} alt="Pitcher throwing from the mound" />
         {HERO_VIDEO && <HeroVideo src={HERO_VIDEO} poster={photos.hero} />}
         <div className="hero-shade" />
-        <header>
-          <Brand />
-          <nav className="nav" aria-label="Main navigation">
-            {nav}
-            <button className="search" aria-label="Search" onClick={() => open("search")}>
-              <Search size={18} />
-            </button>
-          </nav>
-          <Pill light onClick={() => open(joinPanel)}>
-            Free Trial
-          </Pill>
-          <button
-            className="burger"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </header>
-        {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {nav}
-            <button onClick={() => open("search")}>Search</button>
-          </nav>
-        )}
+        <SiteHeader />
         <div className="community">
           <div className="faces">
             {[1, 2, 3].map((i) => (
@@ -479,70 +311,6 @@ function Home() {
           <img src={photos.runner} alt="Player running the bases" />
         </div>
       </section>
-
-      <footer className="site-footer">
-        <div className="footer-brand">
-          <Brand />
-        </div>
-        <div className="footer-pitch">
-          <h2>
-            We’re dedicated to <br />
-            empowering baseball players <br />
-            of all skill levels.
-          </h2>
-          <div>
-            <BallIcon size={310} />
-            <img src={photos.gear} alt="Glove, balls and bat" />
-          </div>
-        </div>
-        {/* Placeholder contact details: replace before launch. */}
-        <address>
-          <span>123 Baseball Lane, Sports City, USA</span>
-          <span>+1 (555) 123-4567</span>
-          <span>info@example.com</span>
-        </address>
-        <div className="footer-bottom">
-          <small>
-            © {new Date().getFullYear()} IHB All Rights Reserved · Sample stories and contact
-            details
-          </small>
-          <nav aria-label="Footer navigation">
-            {nav}
-            <a className="top" href="#home" aria-label="Back to top">
-              <ArrowUp size={18} />
-            </a>
-          </nav>
-        </div>
-      </footer>
-
-      <Dialog open={panel !== null} onOpenChange={(isOpen) => !isOpen && setPanel(null)}>
-        <DialogContent className="ihb-dialog">
-          {panel === "search" ? (
-            <>
-              <DialogTitle>Search</DialogTitle>
-              <DialogDescription>Find a program or event.</DialogDescription>
-              <input
-                type="search"
-                aria-label="Search programs and events"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {results.map((r) => (
-                <button key={r.title} className="result" onClick={() => setPanel(r)}>
-                  {r.title}
-                  <ArrowRight size={18} />
-                </button>
-              ))}
-              {results.length === 0 && <p>No matches.</p>}
-            </>
-          ) : panel ? (
-            <>
-              <DialogTitle>{panel.title}</DialogTitle>
-              <DialogDescription>{panel.body}</DialogDescription>
-            </>
-          ) : null}
-        </DialogContent>
-      </Dialog>
-    </main>
+    </>
   );
 }
