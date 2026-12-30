@@ -16,6 +16,6 @@ export const photos = {
     "https://images.pexels.com/photos/5184697/pexels-photo-5184697.jpeg?auto=compress&cs=tinysrgb&w=500",
   join: "https://images.pexels.com/photos/12783350/pexels-photo-12783350.jpeg?auto=compress&cs=tinysrgb&w=1920",
   runner:
-    "https://images.pexels.com/photos/163401/pexels-photo-163401.jpeg?auto=compress&cs=tinysrgb&w=500",
+    "https://images.pexels.com/photos/163401/baseball-slide-second-base-player-163401.jpeg?auto=compress&cs=tinysrgb&w=500",
   gear: "https://images.pexels.com/photos/5184714/pexels-photo-5184714.jpeg?auto=compress&cs=tinysrgb&w=600",
 };
