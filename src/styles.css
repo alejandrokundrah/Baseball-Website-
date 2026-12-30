@@ -1430,3 +1430,106 @@ address {
     grid-template-columns: 1fr;
   }
 }
+
+/* Contact page */
+.nav a[href="/contact"][data-status="active"] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.steps .icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+}
+.steps .icon svg {
+  width: 28px;
+  height: 28px;
+}
+.steps .muted {
+  overflow-wrap: anywhere;
+}
+.enroll > .label {
+  margin-bottom: 32px;
+}
+.enroll fieldset > legend + .topics {
+  margin-bottom: 28px;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.topics label {
+  cursor: pointer;
+}
+.topics input {
+  position: absolute;
+  opacity: 0;
+}
+.topics span {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 23px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.topics input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.topics input:focus-visible + span {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.faq > .label {
+  margin-bottom: 32px;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+  font-size: 30px;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary svg {
+  flex: none;
+  transition: rotate 0.3s;
+}
+.faq details[open] summary svg {
+  rotate: 45deg;
+}
+.faq details p {
+  padding-bottom: 28px;
+  animation: swap 0.4s ease-out;
+}
+.faq > p:last-child {
+  margin-top: 32px;
+}
+.faq a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .faq summary {
+    font-size: 22px;
+  }
+}

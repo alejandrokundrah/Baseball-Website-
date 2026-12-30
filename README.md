@@ -23,3 +23,7 @@ Testimonials, event dates, the "100+ locations" figure and the contact details a
 `/enroll` sends nothing until `VITE_ENROLL_ENDPOINT` is set to a form service or API URL that
 accepts a POST. Set it in your host's environment variables and redeploy. The form collects
 details about children, so publish a privacy notice before turning it on.
+
+## Contact page
+`/contact` sends nothing until `VITE_CONTACT_ENDPOINT` is set, in the same way as enrollment.
+Replace the sample address, phone and email in `src/lib/contact.ts`.
