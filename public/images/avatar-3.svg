@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#707e8a"/><text x="48" y="59" font-family="Arial,sans-serif" font-size="32" text-anchor="middle" fill="#fff">CF</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<rect width="96" height="96" fill="#bcd0ee"/>
+
+<path d="M14 96c2-19 16-27 34-27s32 8 34 27z" fill="#e2a712"/>
+<path d="M39 58h18v13c-4 6-14 6-18 0z" fill="#774a2f"/>
+<circle cx="28" cy="47" r="5" fill="#8d5a3b"/><circle cx="68" cy="47" r="5" fill="#8d5a3b"/>
+<path d="M28 34h40v13c0 13-9 22-20 22s-20-9-20-22z" fill="#8d5a3b"/>
+<path d="M28 34h40v10c-3-1-5-4-6-7H34c-1 3-3 6-6 7z" fill="#14100d"/>
+<path d="M27 36c0-15 9-23 21-23s21 8 21 23z" fill="#0e0e0c"/>
+<path d="M27 34h42c6 0 11 2 13 6H27z" fill="#0e0e0c"/><path d="M27 37h50l5 3H27z" fill="#000" opacity=".2"/>
+<circle cx="48" cy="24" r="5" fill="#fff"/>
+<circle cx="39" cy="48" r="2.4" fill="#1d1a17"/><circle cx="57" cy="48" r="2.4" fill="#1d1a17"/>
+<path d="M40 57q8 7 16 0" fill="none" stroke="#1d1a17" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M34 55q2 14 14 14t14-14q-3 9-14 9t-14-9z" fill="#14100d" opacity=".8"/>
+</svg>
