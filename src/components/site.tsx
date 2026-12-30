@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUp, ArrowUpRight, Menu, Search, X } from "lucide-react
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Motion } from "@/components/motion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { contact } from "@/lib/contact";
 import { games, programs } from "@/lib/data";
 import { photos } from "@/lib/photos";
 
@@ -46,6 +47,9 @@ function NavLinks() {
       </Link>
       <Link to="/" hash="schedule" onClick={close}>
         Schedule
+      </Link>
+      <Link to="/contact" onClick={close}>
+        Contact
       </Link>
     </>
   );
@@ -156,11 +160,10 @@ function SiteFooter() {
           <img src={photos.gear} alt="Glove, balls and bat" />
         </div>
       </div>
-      {/* Placeholder contact details: replace before launch. */}
       <address>
-        <span>123 Baseball Lane, Sports City, USA</span>
-        <span>+1 (555) 123-4567</span>
-        <span>info@example.com</span>
+        <span>{contact.address}</span>
+        <span>{contact.phone}</span>
+        <span>{contact.email}</span>
       </address>
       <div className="footer-bottom">
         <small>

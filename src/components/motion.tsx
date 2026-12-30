@@ -20,6 +20,7 @@ const REVEAL = [
   ".coaches h2",
   ".filters",
   ".enroll fieldset",
+  ".faq details",
   ".footer-brand",
   ".footer-pitch h2",
   ".footer-pitch > div",
