@@ -20,4 +20,10 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/coaches").at(-1)?.routeId).toBe("/coaches");
   });
+
+  it("matches the enrollment page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/enroll").at(-1)?.routeId).toBe("/enroll");
+  });
 });

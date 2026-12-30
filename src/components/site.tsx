@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUp, ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Motion } from "@/components/motion";
@@ -8,17 +8,17 @@ import { photos } from "@/lib/photos";
 
 export type Panel = { title: string; body: string } | "search" | null;
 
-export const joinPanel = {
-  title: "Join IHB",
-  body: "Enrollment is not open yet. Program and session availability will be announced at launch.",
-};
-
 const SiteContext = createContext<{ open: (panel: Panel) => void; close: () => void }>({
   open: () => {},
   close: () => {},
 });
 
 export const useSite = () => useContext(SiteContext);
+
+export function useEnroll() {
+  const navigate = useNavigate();
+  return () => void navigate({ to: "/enroll" });
+}
 
 export function Brand() {
   return (
@@ -98,6 +98,7 @@ export function BallIcon({ size = 22 }: { size?: number }) {
 
 export function SiteHeader() {
   const { open, close } = useSite();
+  const enroll = useEnroll();
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
@@ -109,7 +110,7 @@ export function SiteHeader() {
             <Search size={18} />
           </button>
         </nav>
-        <Pill light onClick={() => open(joinPanel)}>
+        <Pill light onClick={enroll}>
           Free Trial
         </Pill>
         <button
@@ -215,6 +216,19 @@ export function Site({ children }: { children: ReactNode }) {
               <>
                 <DialogTitle>{panel.title}</DialogTitle>
                 <DialogDescription>{panel.body}</DialogDescription>
+                {programs.some((p) => p.name === panel.title) && (
+                  <Link
+                    className="pill enroll-link"
+                    to="/enroll"
+                    search={{ program: panel.title }}
+                    onClick={() => setPanel(null)}
+                  >
+                    Enroll
+                    <span>
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </Link>
+                )}
               </>
             ) : null}
           </DialogContent>
