@@ -17,6 +17,8 @@ const REVEAL = [
   ".intro h2",
   "article",
   ".join-card",
+  ".coaches h2",
+  ".filters",
   ".footer-brand",
   ".footer-pitch h2",
   ".footer-pitch > div",
@@ -27,6 +29,15 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /** Loading screen. It leaves by CSS alone, so it can never get stuck. */
 export function Loader() {
+  // Pages opened later from a link skip the wait for the loading screen.
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => document.documentElement.style.setProperty("--intro", "0s"),
+      3200,
+    );
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="loader" aria-hidden="true">
       <div className="loader-ball">
