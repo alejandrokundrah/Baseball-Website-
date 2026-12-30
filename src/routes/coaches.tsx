@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { BallIcon, joinPanel, Label, Pill, Site, SiteHeader, useSite } from "@/components/site";
+import { BallIcon, useEnroll, Label, Pill, Site, SiteHeader, useSite } from "@/components/site";
 import { programs } from "@/lib/data";
 import { photos } from "@/lib/photos";
 
@@ -66,6 +66,7 @@ function CoachesPage() {
 
 function Coaches() {
   const { open } = useSite();
+  const enroll = useEnroll();
   const [level, setLevel] = useState("All");
   const shown = coaches.filter((c) => level === "All" || c.levels.includes(level));
 
@@ -162,7 +163,7 @@ function Coaches() {
             Find the program that fits your goals and be part of the team from day one.
           </p>
           <div>
-            <Pill onClick={() => open(joinPanel)}>Join us</Pill>
+            <Pill onClick={enroll}>Join us</Pill>
           </div>
           <img src={photos.runner} alt="" />
         </div>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Mouse, Plus } from "lucide-react";
 import { HeroVideo } from "@/components/hero-video";
 import { CountUp } from "@/components/motion";
-import { BallIcon, joinPanel, Label, Pill, Site, SiteHeader, useSite } from "@/components/site";
+import { BallIcon, useEnroll, Label, Pill, Site, SiteHeader, useSite } from "@/components/site";
 import { games, programs } from "@/lib/data";
 import { photos } from "@/lib/photos";
 
@@ -70,6 +70,7 @@ function HomePage() {
 
 function Home() {
   const { open } = useSite();
+  const enroll = useEnroll();
   const [first, setFirst] = useState(0);
   const [game, setGame] = useState(0);
   const [quote, setQuote] = useState(0);
@@ -102,7 +103,7 @@ function Home() {
             Community of Baseball <br />
             Enthusiasts!
           </h1>
-          <Pill onClick={() => open(joinPanel)}>Join us</Pill>
+          <Pill onClick={enroll}>Join us</Pill>
         </div>
         <a className="scroll" href="#about">
           Scroll Down <Mouse size={18} />
@@ -252,7 +253,7 @@ function Home() {
               </li>
             ))}
           </ol>
-          <Pill onClick={() => open(joinPanel)}>Join us</Pill>
+          <Pill onClick={enroll}>Join us</Pill>
         </div>
       </section>
 
@@ -304,7 +305,7 @@ function Home() {
             toward excellence!
           </h2>
           <p className="muted">
-            <button onClick={() => open(joinPanel)}>Join our team</button>
+            <button onClick={enroll}>Join our team</button>
             <ArrowUpRight size={15} /> to grow your skills, connect with a supportive community, and
             achieve your goals. Start your journey to excellence today!
           </p>

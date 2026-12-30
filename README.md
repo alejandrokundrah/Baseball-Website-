@@ -18,3 +18,8 @@ For a hero video, add `public/videos/opening.mp4` and set `HERO_VIDEO` in
 ## Before launch
 
 Testimonials, event dates, the "100+ locations" figure and the contact details are samples.
+
+## Enrollment form
+`/enroll` sends nothing until `VITE_ENROLL_ENDPOINT` is set to a form service or API URL that
+accepts a POST. Set it in your host's environment variables and redeploy. The form collects
+details about children, so publish a privacy notice before turning it on.

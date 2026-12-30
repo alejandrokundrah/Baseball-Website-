@@ -19,6 +19,7 @@ const REVEAL = [
   ".join-card",
   ".coaches h2",
   ".filters",
+  ".enroll fieldset",
   ".footer-brand",
   ".footer-pitch h2",
   ".footer-pitch > div",
@@ -71,7 +72,7 @@ export function Motion() {
             }, delay + 900);
           });
       },
-      { threshold: 0.15 },
+      { threshold: 0.05 },
     );
     document.querySelectorAll(REVEAL).forEach((element) => {
       element.classList.add("reveal");
